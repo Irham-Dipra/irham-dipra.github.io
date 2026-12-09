@@ -1,10 +1,114 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My GitHub Page</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irham Dipra</title>
+<meta name="description" content="Irham Dipra: Computer Science and Engineering undergraduate at BUET: algorithms, systems, programming languages, machine learning and software engineering.">
+<style>
+  :root { --ink:#1d2433; --muted:#5b6475; --line:#e4e7ee; --acc:#1f4e79; --bg:#fbfbfd; --card:#fff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#e6e9ef; --muted:#9aa3b2; --line:#2a3140; --acc:#7fb0e0; --bg:#12151c; --card:#181c25; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:56px 22px 80px; }
+  a { color:var(--acc); text-decoration:none; } a:hover { text-decoration:underline; }
+  h1 { font-size:2.1rem; margin:0 0 4px; letter-spacing:-0.01em; }
+  .sub { color:var(--muted); margin:0 0 18px; }
+  nav a { margin-right:18px; font-weight:500; }
+  h2 { font-size:0.85rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin:44px 0 12px;
+       border-bottom:1px solid var(--line); padding-bottom:6px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:12px 0; }
+  .card h3 { margin:0 0 4px; font-size:1.05rem; }
+  .card p { margin:4px 0 0; color:var(--muted); font-size:0.95rem; }
+  .meta { font-size:0.85rem; color:var(--muted); }
+  .lead { margin:18px 0 0; }
+  .card ul { margin:6px 0 0; color:var(--muted); font-size:0.95rem; }
+  .tags span { display:inline-block; font-size:0.78rem; border:1px solid var(--line); border-radius:999px; padding:1px 9px; margin:6px 6px 0 0; color:var(--muted); }
+  ul { padding-left:1.2em; } li { margin:4px 0; }
+  .media video { width:100%; border-radius:8px; margin-top:12px; display:block; background:#000; }
+  .photos { display:grid; grid-template-columns:3fr 4fr; gap:10px; margin-top:10px; }
+  .photos img { width:100%; height:100%; object-fit:cover; border-radius:8px; display:block; }
+  .note { font-size:0.85rem; color:var(--muted); margin-top:6px; }
+  footer { margin-top:56px; color:var(--muted); font-size:0.85rem; }
+</style>
 </head>
 <body>
-    <h1>Hello, World!</h1>
-    <p>I'm Irham Dipra, currently an undergrad student at CSE, BUET.</p>
+<main>
+  <h1>Irham Dipra</h1>
+  <p class="sub">Undergraduate student of Computer Science and Engineering at Bangladesh University of Engineering and Technology (BUET).</p>
+  <nav>
+    <a href="https://github.com/Irham-Dipra">GitHub</a>
+  </nav>
+  <p class="lead">I'm interested in the intersection of theoretical computer science and practical software development. I enjoy solving algorithmic problems, understanding how systems work beneath their abstractions, and building software that is efficient, reliable and well-engineered.</p>
+
+  <h2>Areas of interest</h2>
+  <ul>
+    <li><b>Algorithms and problem solving:</b> algorithm design, graph theory, dynamic programming and complexity analysis.</li>
+    <li><b>Computer systems:</b> operating systems, computer networks, embedded systems and microcontrollers.</li>
+    <li><b>Programming languages:</b> compiler design, language semantics and programming language theory.</li>
+    <li><b>Machine learning:</b> mathematical foundations, learning algorithms and practical applications.</li>
+    <li><b>Software engineering:</b> database systems, system design, full-stack development and software reliability.</li>
+  </ul>
+
+  <h2>Selected projects</h2>
+  <div class="card">
+    <h3>Automated Maze-Solving Robot</h3>
+    <div class="meta"><a href="https://github.com/Irham-Dipra/Automated-Maze-Solver_CSE-316">Repository</a> · C, C++, ESP32, ATmega32</div>
+    <p>An autonomous two-wheel-drive robot that explores an unknown maze and finds its way out.</p>
+    <ul><li>Dual-microcontroller architecture with ESP32-based sensing and decision-making and ATmega32-based motor control.</li><li>Framed, checksummed UART communication between controllers.</li><li>Gyroscope-based heading control, wall-centering and precise turns using sensor feedback.</li><li>Right-hand-rule maze solving, dead-end recovery and path reduction for a speed run.</li></ul>
+    <div class="media">
+      <video controls muted playsinline preload="metadata" poster="assets/maze-run-poster.jpg">
+        <source src="assets/full-maze-solving-demo.mp4" type="video/mp4">
+      </video>
+      <div class="note">Full maze-solving run (48 s).</div>
+      <div class="photos">
+        <img src="assets/robot-side.jpg" alt="The robot from the side" loading="lazy">
+        <img src="assets/robot-top.jpg" alt="The robot from above" loading="lazy">
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>EduFlow — Educational Institute Management Platform</h3>
+    <div class="meta"><a href="https://github.com/Irham-Dipra/EduFlow-Educational-Institute-Management-Platform">Repository</a> · <a href="https://eduflow-demo-gamma.vercel.app">Live demo</a> · FastAPI, React, Supabase</div>
+    <p>A web application in real use by a coaching centre that teaches hundreds of students, managing its daily operations. The <a href="https://eduflow-demo-gamma.vercel.app">live demo</a> runs the same code on made-up sample data, with no sign-in needed.</p>
+    <ul><li>Student and batch management, programme enrolment and ID-card generation.</li><li>Fee processing, attendance tracking and academic performance records.</li><li>FastAPI backend, React frontend and Supabase PostgreSQL database.</li></ul>
+  </div>
+  <div class="card">
+    <h3>LitLoom — Book Discovery and Management Platform</h3>
+    <div class="meta"><a href="https://github.com/Irham-Dipra/LitLoom-A-Book-Management-Platform">Repository</a> · <a href="https://litloom-site.vercel.app">Live site</a> · React, Node.js, PostgreSQL</div>
+    <p>A full-stack platform for discovering, tracking and discussing books.</p>
+    <ul><li>PostgreSQL database containing over 7,800 books with detailed metadata.</li><li>Personal libraries, reading progress, statistics, reviews and discussions.</li><li>Database design, SQL/PLpgSQL logic, query optimisation and REST API development.</li></ul>
+  </div>
+  <div class="card">
+    <h3>StudySpace — Local-First Study Workspace</h3>
+    <div class="meta"><a href="https://github.com/Irham-Dipra/studyspace">Repository</a> · TypeScript</div>
+    <p>A local-first workspace for studying PDFs, lecture slides and other documents.</p>
+    <ul><li>Page-anchored Markdown notes with LaTeX support, highlights and bookmarks.</li><li>OCR, in-place page editing and full undo history.</li><li>Offline functionality with no account or document uploads; accessible from other devices over a local network.</li></ul>
+  </div>
+
+  <h2>Technical skills</h2>
+  <ul>
+    <li><b>Languages:</b> C, C++, Python, Java, TypeScript/JavaScript, SQL</li>
+    <li><b>Systems &amp; embedded:</b> Linux, Shell, AVR, ATmega32, ESP32, UART, I2C</li>
+    <li><b>Web &amp; databases:</b> React, Node.js, Express, FastAPI, PostgreSQL, Supabase, REST APIs</li>
+    <li><b>Machine learning:</b> PyTorch, scikit-learn, XGBoost, NumPy, pandas, matplotlib</li>
+    <li><b>Tools:</b> Git, Docker, Make, CMake</li>
+  </ul>
+
+  <h2>Coursework</h2>
+  <p><b>Completed (BUET CSE, Level 1-1 to 3-1):</b></p>
+  <ul>
+    <li><b>Programming and algorithms:</b> CSE 101 Structured Programming Language · CSE 107 Object Oriented Programming Language · CSE 105 Data Structures and Algorithms I · CSE 207 Data Structures and Algorithms II</li>
+    <li><b>Theory:</b> CSE 103 Discrete Mathematics · CSE 211 Theory of Computation · CSE 309 Compiler · CSE 301 Mathematics for Computing and Data Science</li>
+    <li><b>Systems and hardware:</b> CSE 205 Digital Logic Design · CSE 209 Computer Architecture · CSE 313 Operating System · CSE 315 Microprocessors, Microcontrollers, and Embedded Systems · CSE 219 Signals and Linear Systems</li>
+    <li><b>Software and data:</b> CSE 215 Database · CSE 213 Software Engineering · CSE 317 Artificial Intelligence · CSE 200 Technical Writing and Presentation</li>
+    <li><b>Mathematics:</b> MATH 141 Calculus I · MATH 143 Linear Algebra · MATH 241 Advanced Calculus · MATH 243 Probability and Statistics</li>
+  </ul>
+  <p><b>Currently studying (Level 3, Term 2):</b> CSE 329 Machine Learning · CSE 321 Computer Networks · CSE 311 Data Communication · CSE 325 Information System Design</p>
+
+  <footer>© 2026 Irham Dipra · <a href="https://github.com/Irham-Dipra">github.com/Irham-Dipra</a></footer>
+</main>
 </body>
 </html>
