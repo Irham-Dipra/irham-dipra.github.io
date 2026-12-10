@@ -4,111 +4,643 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Irham Dipra</title>
-<meta name="description" content="Irham Dipra: Computer Science and Engineering undergraduate at BUET: algorithms, systems, programming languages, machine learning and software engineering.">
+<meta name="description" content="Irham Dipra: Computer Science and Engineering undergraduate at BUET. Robotics, full-stack platforms, algorithms and systems.">
+<meta name="theme-color" content="#0F1716">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1716'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-weight='700' font-size='34' fill='%23EAF0E8'%3EI%3C/text%3E%3Ccircle cx='46' cy='44' r='5' fill='%23F2836B'/%3E%3C/svg%3E">
 <style>
-  :root { --ink:#1d2433; --muted:#5b6475; --line:#e4e7ee; --acc:#1f4e79; --bg:#fbfbfd; --card:#fff; }
-  @media (prefers-color-scheme: dark) {
-    :root { --ink:#e6e9ef; --muted:#9aa3b2; --line:#2a3140; --acc:#7fb0e0; --bg:#12151c; --card:#181c25; }
-  }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  main { max-width:760px; margin:0 auto; padding:56px 22px 80px; }
-  a { color:var(--acc); text-decoration:none; } a:hover { text-decoration:underline; }
-  h1 { font-size:2.1rem; margin:0 0 4px; letter-spacing:-0.01em; }
-  .sub { color:var(--muted); margin:0 0 18px; }
-  nav a { margin-right:18px; font-weight:500; }
-  h2 { font-size:0.85rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin:44px 0 12px;
-       border-bottom:1px solid var(--line); padding-bottom:6px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:12px 0; }
-  .card h3 { margin:0 0 4px; font-size:1.05rem; }
-  .card p { margin:4px 0 0; color:var(--muted); font-size:0.95rem; }
-  .meta { font-size:0.85rem; color:var(--muted); }
-  .lead { margin:18px 0 0; }
-  .card ul { margin:6px 0 0; color:var(--muted); font-size:0.95rem; }
-  .tags span { display:inline-block; font-size:0.78rem; border:1px solid var(--line); border-radius:999px; padding:1px 9px; margin:6px 6px 0 0; color:var(--muted); }
-  ul { padding-left:1.2em; } li { margin:4px 0; }
-  .media video { width:100%; border-radius:8px; margin-top:12px; display:block; background:#000; }
-  .photos { display:grid; grid-template-columns:3fr 4fr; gap:10px; margin-top:10px; }
-  .photos img { width:100%; height:100%; object-fit:cover; border-radius:8px; display:block; }
-  .note { font-size:0.85rem; color:var(--muted); margin-top:6px; }
-  footer { margin-top:56px; color:var(--muted); font-size:0.85rem; }
+/* ---------- Tokens: same Ink base as LitLoom, coral accent ---------- */
+:root {
+  --bg: #0F1716; --bg-rgb: 15 23 22;
+  --surface: #172220; --surface-2: #1E2B28; --surface-3: #283834;
+  --text: #EAF0E8; --text-rgb: 234 240 232; --text-2: #C9D3CD; --muted: #93A39C;
+  --accent: #F2836B; --accent-rgb: 242 131 107; --accent-ink: #2A0F08;
+  --line: rgb(var(--text-rgb) / .13); --line-strong: rgb(var(--text-rgb) / .24);
+  --display: 'Bricolage Grotesque', 'Manrope', system-ui, sans-serif;
+  --body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --wrap: 1180px; --bar: 60px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: calc(var(--bar) + 8px); }
+body { margin: 0; color: var(--text); font: 16px/1.65 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+::selection { background: rgb(var(--accent-rgb) / .35); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* A soft coral glow that drifts to a new spot for each section */
+.glow { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(900px 600px at var(--gx, 80%) var(--gy, 0%), rgb(var(--accent-rgb) / .09), transparent 60%),
+              radial-gradient(700px 500px at calc(100% - var(--gx, 80%)) 100%, rgb(63 184 164 / .05), transparent 60%);
+  transition: --gx 1s, --gy 1s; }
+@property --gx { syntax: '<percentage>'; inherits: false; initial-value: 80%; }
+@property --gy { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+
+.wrap { width: min(var(--wrap), 100% - 48px); margin: 0 auto; }
+.eyebrow { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+em { font-style: normal; color: var(--accent); }
+
+.pill { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 20px; border-radius: 999px;
+  border: 1px solid var(--line-strong); color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px;
+  letter-spacing: .02em; transition: background .25s, border-color .25s, color .25s, transform .25s var(--ease); }
+.pill:hover { border-color: rgb(var(--accent-rgb) / .7); transform: translateY(-1px); }
+.pill.solid { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.pill.solid:hover { filter: brightness(1.06); }
+.pill svg { width: 16px; height: 16px; }
+
+/* ---------- Top bar ---------- */
+.bar { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--bar);
+  background: rgb(var(--bg-rgb) / .72); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid var(--line); }
+.bar .wrap { height: 100%; display: flex; align-items: center; gap: 24px; }
+.brand { font: 700 19px/1 var(--display); letter-spacing: -.03em; text-decoration: none; }
+.brand span { color: var(--accent); }
+.links { position: relative; margin-left: auto; display: flex; gap: 4px; }
+.links a { position: relative; padding: 8px 14px; border-radius: 999px; color: var(--muted); text-decoration: none;
+  font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; transition: color .25s; }
+.links a:hover, .links a.on { color: var(--text); }
+.spy { position: absolute; bottom: 0; left: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  box-shadow: 0 0 12px rgb(var(--accent-rgb) / .8); transform: translateX(var(--sx, -40px)); opacity: var(--so, 0);
+  transition: transform .5s var(--ease), opacity .3s; }
+.bar-gh { height: 36px; padding: 0 16px; font-size: 13px; }
+.progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--accent);
+  transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+.menu { display: none; margin-left: auto; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-strong);
+  background: transparent; color: var(--text); cursor: pointer; }
+.menu svg { width: 18px; height: 18px; margin: auto; }
+
+/* ---------- Opening: the maze opens ---------- */
+.open { position: relative; height: 210vh; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.window { position: absolute; inset: 0; background: #05090A;
+  clip-path: inset(var(--t, 20vh) var(--r, 6vw) var(--b, 20vh) var(--l, 52vw) round var(--rad, 28px)); will-change: clip-path; }
+.window video { width: 100%; height: 100%; object-fit: cover; transform: scale(var(--vs, 1.12)); will-change: transform; filter: saturate(.95); }
+.window::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(var(--bg-rgb) / 0) 40%, rgb(var(--bg-rgb) / .55) 65%, rgb(var(--bg-rgb) / .92));
+  opacity: var(--cap, 0); }
+.open-copy { position: absolute; left: max(24px, calc((100vw - var(--wrap)) / 2)); top: 50%; width: min(520px, 44vw);
+  transform: translateY(calc(-50% - var(--lift, 0px))); opacity: var(--fade, 1); will-change: transform, opacity; }
+.open-copy h1 { margin: 14px 0 0; font: 800 clamp(44px, 6vw, 76px)/1 var(--display); letter-spacing: -.045em; }
+.open-copy h1 span { color: var(--accent); }
+.tagline { margin: 18px 0 28px; font-size: 18px; color: var(--text-2); max-width: 30ch; }
+.open-copy .row { display: flex; gap: 10px; flex-wrap: wrap; }
+.now { display: inline-flex; align-items: center; gap: 10px; margin-top: 30px; padding: 7px 14px 7px 10px; border-radius: 999px;
+  border: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.now i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgb(var(--accent-rgb) / .6); animation: ping 2.2s infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgb(var(--accent-rgb) / .55); } 80%, 100% { box-shadow: 0 0 0 10px rgb(var(--accent-rgb) / 0); } }
+.cap { position: absolute; left: max(24px, calc((100vw - var(--wrap)) / 2)); bottom: 7vh; opacity: var(--cap, 0);
+  transform: translateY(calc((1 - var(--cap, 0)) * 16px)); }
+.cap .eyebrow { color: var(--text-2); }
+.cap, .cap .eyebrow { text-shadow: 0 2px 18px rgb(0 0 0 / .55); }
+.cap p { margin: 6px 0 0; font: 700 clamp(24px, 3vw, 40px)/1.1 var(--display); letter-spacing: -.03em; }
+.hint { position: absolute; right: max(24px, calc((100vw - var(--wrap)) / 2)); bottom: 6vh; font-size: 12px; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--muted); opacity: var(--fade, 1); display: flex; align-items: center; gap: 10px; }
+.hint::after { content: ''; width: 1px; height: 36px; background: linear-gradient(var(--muted), transparent); animation: drip 1.8s infinite var(--ease); transform-origin: top; }
+@keyframes drip { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* ---------- Sections ---------- */
+.sec { position: relative; padding: 120px 0 110px; border-top: 1px solid var(--line); }
+.head { margin-bottom: 56px; }
+.num { position: relative; display: inline-block; margin-bottom: 18px; font: 800 clamp(64px, 9vw, 120px)/.9 var(--display);
+  letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1px var(--line-strong); }
+.num::after { content: attr(data-n); position: absolute; inset: 0; color: var(--accent); -webkit-text-stroke: 0;
+  clip-path: inset(0 calc(100% - var(--fill, 0) * 100%) 0 0); }
+.head h2 { margin: 14px 0 0; max-width: 20ch; font: 700 clamp(32px, 4.4vw, 54px)/1.05 var(--display); letter-spacing: -.035em; }
+.head .side { max-width: 46ch; color: var(--text-2); margin: 18px 0 0; }
+
+/* Entrance: rise in from slightly blurred */
+.reveal { opacity: 0; transform: translateY(28px) scale(.985); filter: blur(6px);
+  transition: opacity .9s var(--ease), transform .9s var(--ease), filter .9s var(--ease); transition-delay: var(--d, 0s); }
+.reveal.in { opacity: 1; transform: none; filter: none; }
+/* Reading focus: lines brighten near the middle of the screen */
+[data-focus] { opacity: var(--o, 1); transition: opacity .2s linear; }
+
+/* About */
+.about { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: start; }
+.about .lead { margin: 0; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.55; color: var(--text); }
+.about .lead + .lead { margin-top: 18px; color: var(--text-2); font-size: 17px; }
+.rows { border-top: 1px solid var(--line); }
+.rows .r { display: grid; grid-template-columns: 170px 1fr; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.rows .r b { font: 700 12px/1.6 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); padding-top: 2px; }
+.rows .r span { color: var(--text-2); }
+
+/* Projects: a route that draws itself */
+.route { position: relative; }
+.route svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.route .track { fill: none; stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 2 7; }
+.route .ink { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; filter: drop-shadow(0 0 6px rgb(var(--accent-rgb) / .5)); }
+.stop { position: relative; display: grid; grid-template-columns: 1fr 96px 1fr; align-items: center; padding: 56px 0; }
+.stop .node { grid-column: 2; grid-row: 1; justify-self: center; z-index: 2; width: 52px; height: 52px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--bg); border: 1px solid var(--line-strong);
+  font: 700 14px/1 var(--display); color: var(--muted); transition: border-color .4s, color .4s, box-shadow .4s, background .4s; }
+.stop.on .node { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 6px rgb(var(--accent-rgb) / .1), 0 0 24px rgb(var(--accent-rgb) / .35); }
+.stop .txt { grid-column: 1; grid-row: 1; text-align: right; }
+.stop .media { grid-column: 3; grid-row: 1; }
+.stop.flip .txt { grid-column: 3; text-align: left; }
+.stop.flip .media { grid-column: 1; }
+.txt .eyebrow { color: var(--accent); }
+.txt h3 { margin: 10px 0 10px; font: 700 clamp(26px, 2.8vw, 36px)/1.08 var(--display); letter-spacing: -.03em; }
+.txt p { margin: 0 0 0 auto; max-width: 44ch; color: var(--text-2); }
+.stop.flip .txt p { margin: 0; }
+.txt ul { list-style: none; margin: 16px 0 0 auto; padding: 0; max-width: 44ch; color: var(--muted); font-size: 14.5px; }
+.stop.flip .txt ul { margin-left: 0; }
+.txt li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; margin: 18px 0 0; }
+.stop.flip .chips { justify-content: flex-start; }
+.chips span { padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.acts { display: flex; gap: 10px; justify-content: flex-end; margin-top: 22px; flex-wrap: wrap; }
+.stop.flip .acts { justify-content: flex-start; }
+.acts .pill { height: 38px; padding: 0 16px; font-size: 13px; }
+
+.frame { position: relative; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: var(--surface);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .4), 0 30px 60px -30px rgb(0 0 0 / .9); }
+.frame video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #000; }
+.frame .label { position: absolute; left: 14px; top: 14px; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: rgb(var(--bg-rgb) / .7); backdrop-filter: blur(8px); border: 1px solid var(--line); color: var(--text-2); }
+.photos { display: grid; grid-template-columns: 3fr 4fr; gap: 10px; margin-top: 10px; }
+.photos img { width: 100%; height: 190px; object-fit: cover; border-radius: 16px; border: 1px solid var(--line); }
+
+/* Screenshot deck: drag the top card aside, or use the arrows */
+.deck { position: relative; aspect-ratio: 16 / 10.5; touch-action: pan-y; user-select: none; }
+.deck img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; border-radius: 18px;
+  border: 1px solid var(--line); background: var(--surface); box-shadow: 0 30px 60px -30px rgb(0 0 0 / .9);
+  transform: translate(calc(var(--k) * 14px), calc(var(--k) * -14px)) scale(calc(1 - var(--k) * .045)) rotate(calc(var(--k) * 1.2deg));
+  filter: brightness(calc(1 - var(--k) * .22)); z-index: calc(10 - var(--k)); transition: transform .55s var(--ease), filter .55s; cursor: grab; }
+.deck img.drag { transition: none; cursor: grabbing; }
+.deck-ui { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; font-size: 12px; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.deck-ui .dots { display: flex; gap: 6px; }
+.deck-ui .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); transition: background .3s, width .3s; }
+.deck-ui .dots i.on { width: 18px; border-radius: 999px; background: var(--accent); }
+.deck-ui button { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-strong); background: transparent; color: var(--text); cursor: pointer; }
+.deck-ui button:hover { border-color: var(--accent); color: var(--accent); }
+.deck-cap { margin-top: 10px; font-size: 14px; color: var(--text-2); min-height: 1.6em; }
+
+/* StudySpace illustration (drawn, no screenshot) */
+.sheet { position: relative; aspect-ratio: 16 / 10.5; padding: 22px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px;
+  background: linear-gradient(160deg, var(--surface-2), var(--surface)); }
+.sheet .page { border-radius: 12px; background: #E9EDE6; padding: 18px; display: flex; flex-direction: column; gap: 9px; }
+.sheet .page i { display: block; height: 7px; border-radius: 4px; background: #C3CBC4; }
+.sheet .page i.hl { background: rgb(var(--accent-rgb) / .55); }
+.sheet .page i.s { width: 60%; } .sheet .page i.m { width: 82%; }
+.sheet .page b { margin: 6px 0 2px; height: 11px; width: 46%; border-radius: 4px; background: #8D9890; }
+.sheet .notes { display: flex; flex-direction: column; gap: 10px; }
+.sheet .note { border-radius: 12px; border: 1px solid var(--line); background: rgb(var(--bg-rgb) / .6); padding: 12px; font-size: 12.5px; color: var(--text-2); }
+.sheet .note .tex { font: italic 600 16px/1.4 Georgia, serif; color: var(--text); }
+.sheet .note small { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+
+/* Education & skills rows */
+.edu { display: grid; grid-template-columns: 1fr 1.6fr; gap: 64px; }
+.school { position: sticky; top: calc(var(--bar) + 40px); align-self: start; padding: 26px; border-radius: 22px; border: 1px solid var(--line); background: var(--surface); }
+.school h3 { margin: 0 0 6px; font: 700 22px/1.2 var(--display); letter-spacing: -.02em; }
+.school p { margin: 0; color: var(--text-2); font-size: 15px; }
+.school .now { margin-top: 18px; }
+.table .r { display: grid; grid-template-columns: 190px 1fr 70px; gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.table { border-top: 1px solid var(--line); }
+.table .r b { font: 700 12px/1.6 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.table .r span { color: var(--text-2); font-size: 15px; }
+.table .r small { text-align: right; color: var(--muted); font-size: 13px; white-space: nowrap; }
+.table .r.cur { background: linear-gradient(90deg, rgb(var(--accent-rgb) / .08), transparent 70%); padding-left: 14px; margin-left: -14px; border-radius: 4px; }
+.skills .r { grid-template-columns: 190px 1fr; }
+.skills .r span { display: flex; flex-wrap: wrap; gap: 8px; }
+.skills .r span i { font-style: normal; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); font-size: 13.5px; color: var(--text-2); }
+
+/* Contact */
+.contact { padding-bottom: 80px; }
+.contact h2 { max-width: 18ch; }
+.contact .row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
+footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 13px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+footer a { color: var(--text-2); }
+
+/* ---------- Tablet & phone ---------- */
+@media (max-width: 900px) {
+  .about, .edu { grid-template-columns: 1fr; gap: 40px; }
+  .school { position: static; }
+  .stop, .stop.flip { grid-template-columns: 56px 1fr; gap: 0 18px; padding: 40px 0; }
+  .stop .node, .stop.flip .node { grid-column: 1; grid-row: 1; align-self: start; width: 44px; height: 44px; margin-top: 4px; }
+  .stop .txt, .stop.flip .txt { grid-column: 2; grid-row: 1; text-align: left; }
+  .stop .media, .stop.flip .media { grid-column: 2; grid-row: 2; margin-top: 26px; }
+  .txt p, .txt ul { margin-left: 0; }
+  .chips, .acts { justify-content: flex-start; }
+}
+@media (max-width: 760px) {
+  .links { position: absolute; top: calc(var(--bar) - 1px); left: 0; right: 0; flex-direction: column; gap: 0; padding: 8px 16px 16px;
+    background: rgb(var(--bg-rgb) / .96); border-bottom: 1px solid var(--line); display: none; }
+  .bar.open-menu .links { display: flex; }
+  .links a { padding: 14px 8px; border-bottom: 1px solid var(--line); border-radius: 0; }
+  .spy, .bar-gh { display: none; }
+  .menu { display: grid; }
+  .open { height: 185vh; }
+  .open-copy { left: 22px; right: 22px; width: auto; top: calc(var(--bar) + 6vh); transform: translateY(calc(-1 * var(--lift, 0px))); }
+  .tagline { font-size: 16px; margin: 14px 0 20px; }
+  .now { margin-top: 18px; }
+  .hint { display: none; }
+  .sec { padding: 84px 0 76px; }
+  .head { margin-bottom: 40px; }
+  .rows .r, .table .r, .skills .r { grid-template-columns: 1fr; gap: 6px; }
+  .table .r small { text-align: left; }
+  .photos img { height: 130px; }
+  .sheet { grid-template-columns: 1fr; } .sheet .notes { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; filter: none; transition: none; }
+  [data-focus] { opacity: 1 !important; }
+  .now i, .hint::after { animation: none; }
+}
 </style>
 </head>
 <body>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">Irham Dipra<span>.</span></a>
+    <nav class="links" id="links">
+      <a href="#about" data-sec="about">About</a>
+      <a href="#projects" data-sec="projects">Projects</a>
+      <a href="#education" data-sec="education">Education</a>
+      <a href="#skills" data-sec="skills">Skills</a>
+      <a href="#contact" data-sec="contact">Contact</a>
+      <span class="spy" id="spy"></span>
+    </nav>
+    <a class="pill bar-gh" href="https://github.com/Irham-Dipra">GitHub</a>
+    <button class="menu" id="menu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
 <main>
-  <h1>Irham Dipra</h1>
-  <p class="sub">Undergraduate student of Computer Science and Engineering at Bangladesh University of Engineering and Technology (BUET).</p>
-  <nav>
-    <a href="https://github.com/Irham-Dipra">GitHub</a>
-  </nav>
-  <p class="lead">I'm interested in the intersection of theoretical computer science and practical software development. I enjoy solving algorithmic problems, understanding how systems work beneath their abstractions, and building software that is efficient, reliable and well-engineered.</p>
+  <!-- Opening: a window onto the maze run widens to fill the screen as you scroll -->
+  <section class="open" id="top">
+    <div class="stage" id="stage">
+      <div class="window" aria-hidden="true">
+        <video id="heroVideo" src="assets/full-maze-solving-demo-2x.mp4" poster="assets/maze-run-poster.jpg" muted loop playsinline autoplay preload="metadata"></video>
+      </div>
+      <div class="open-copy">
+        <p class="eyebrow">BUET · Computer Science &amp; Engineering</p>
+        <h1>Irham Dipra<span>.</span></h1>
+        <p class="tagline">I build robots, full-stack platforms, and the algorithms underneath them.</p>
+        <div class="row">
+          <a class="pill solid" href="#projects">See my projects</a>
+          <a class="pill" href="https://github.com/Irham-Dipra">GitHub</a>
+        </div>
+        <span class="now"><i></i>Now: Level 3-2 · machine learning &amp; networks</span>
+      </div>
+      <div class="cap">
+        <p class="eyebrow">Automated maze-solving robot · 2× speed</p>
+        <p>A full run, start to finish.</p>
+      </div>
+      <div class="hint">Scroll to open</div>
+    </div>
+  </section>
 
-  <h2>Areas of interest</h2>
-  <ul>
-    <li><b>Algorithms and problem solving:</b> algorithm design, graph theory, dynamic programming and complexity analysis.</li>
-    <li><b>Computer systems:</b> operating systems, computer networks, embedded systems and microcontrollers.</li>
-    <li><b>Programming languages:</b> compiler design, language semantics and programming language theory.</li>
-    <li><b>Machine learning:</b> mathematical foundations, learning algorithms and practical applications.</li>
-    <li><b>Software engineering:</b> database systems, system design, full-stack development and software reliability.</li>
-  </ul>
-
-  <h2>Selected projects</h2>
-  <div class="card">
-    <h3>Automated Maze-Solving Robot</h3>
-    <div class="meta"><a href="https://github.com/Irham-Dipra/Automated-Maze-Solver_CSE-316">Repository</a> · C, C++, ESP32, ATmega32</div>
-    <p>An autonomous two-wheel-drive robot that explores an unknown maze and finds its way out.</p>
-    <ul><li>Dual-microcontroller architecture with ESP32-based sensing and decision-making and ATmega32-based motor control.</li><li>Framed, checksummed UART communication between controllers.</li><li>Gyroscope-based heading control, wall-centering and precise turns using sensor feedback.</li><li>Right-hand-rule maze solving, dead-end recovery and path reduction for a speed run.</li></ul>
-    <div class="media">
-      <video controls muted playsinline preload="metadata" poster="assets/maze-run-poster.jpg">
-        <source src="assets/full-maze-solving-demo-2x.mp4" type="video/mp4">
-      </video>
-      <div class="note">Full maze-solving run, shown at 2× speed.</div>
-      <div class="photos">
-        <img src="assets/robot-side.jpg" alt="The robot from the side" loading="lazy">
-        <img src="assets/robot-top.jpg" alt="The robot from above" loading="lazy">
+  <!-- 01 About -->
+  <section class="sec" id="about" data-gx="15%" data-gy="10%">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="num" data-n="01">01</span>
+        <p class="eyebrow">About</p>
+        <h2>How things work <em>beneath the abstractions.</em></h2>
+      </div>
+      <div class="about">
+        <div class="reveal">
+          <p class="lead" data-focus>I'm interested in the intersection of theoretical computer science and practical software development.</p>
+          <p class="lead" data-focus>I enjoy solving algorithmic problems, understanding how systems work beneath their abstractions, and building software that is efficient, reliable and well-engineered.</p>
+        </div>
+        <div class="rows reveal" style="--d:.1s">
+          <div class="r" data-focus><b>Algorithms</b><span>Algorithm design, graph theory, dynamic programming and complexity analysis.</span></div>
+          <div class="r" data-focus><b>Systems</b><span>Operating systems, computer networks, embedded systems and microcontrollers.</span></div>
+          <div class="r" data-focus><b>Languages</b><span>Compiler design, language semantics and programming language theory.</span></div>
+          <div class="r" data-focus><b>Machine learning</b><span>Mathematical foundations, learning algorithms and practical applications.</span></div>
+          <div class="r" data-focus><b>Software</b><span>Database systems, system design, full-stack development and reliability.</span></div>
+        </div>
       </div>
     </div>
-  </div>
-  <div class="card">
-    <h3>EduFlow — Educational Institute Management Platform</h3>
-    <div class="meta"><a href="https://github.com/Irham-Dipra/EduFlow-Educational-Institute-Management-Platform">Repository</a> · <a href="https://eduflow-demo-gamma.vercel.app">Live demo</a> · FastAPI, React, Supabase</div>
-    <p>A web application in real use by a coaching centre that teaches hundreds of students, managing its daily operations. The <a href="https://eduflow-demo-gamma.vercel.app">live demo</a> runs the same code on made-up sample data, with no sign-in needed.</p>
-    <ul><li>Student and batch management, programme enrolment and ID-card generation.</li><li>Fee processing, attendance tracking and academic performance records.</li><li>FastAPI backend, React frontend and Supabase PostgreSQL database.</li></ul>
-  </div>
-  <div class="card">
-    <h3>LitLoom — Book Discovery and Management Platform</h3>
-    <div class="meta"><a href="https://github.com/Irham-Dipra/LitLoom-A-Book-Management-Platform">Repository</a> · <a href="https://litloom-site.vercel.app">Live site</a> · React, Node.js, PostgreSQL</div>
-    <p>A full-stack platform for discovering, tracking and discussing books.</p>
-    <ul><li>PostgreSQL database containing over 7,800 books with detailed metadata.</li><li>Personal libraries, reading progress, statistics, reviews and discussions.</li><li>Database design, SQL/PLpgSQL logic, query optimisation and REST API development.</li></ul>
-  </div>
-  <div class="card">
-    <h3>StudySpace — Local-First Study Workspace</h3>
-    <div class="meta"><a href="https://github.com/Irham-Dipra/studyspace">Repository</a> · TypeScript</div>
-    <p>A local-first workspace for studying PDFs, lecture slides and other documents.</p>
-    <ul><li>Page-anchored Markdown notes with LaTeX support, highlights and bookmarks.</li><li>OCR, in-place page editing and full undo history.</li><li>Offline functionality with no account or document uploads; accessible from other devices over a local network.</li></ul>
-  </div>
+  </section>
 
-  <h2>Technical skills</h2>
-  <ul>
-    <li><b>Languages:</b> C, C++, Python, Java, TypeScript/JavaScript, SQL</li>
-    <li><b>Systems &amp; embedded:</b> Linux, Shell, AVR, ATmega32, ESP32, UART, I2C</li>
-    <li><b>Web &amp; databases:</b> React, Node.js, Express, FastAPI, PostgreSQL, Supabase, REST APIs</li>
-    <li><b>Machine learning:</b> PyTorch, scikit-learn, XGBoost, NumPy, pandas, matplotlib</li>
-    <li><b>Tools:</b> Git, Docker, Make, CMake</li>
-  </ul>
+  <!-- 02 Projects -->
+  <section class="sec" id="projects" data-gx="85%" data-gy="30%">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="num" data-n="02">02</span>
+        <p class="eyebrow">Projects</p>
+        <h2>Four builds, <em>one route.</em></h2>
+        <p class="side">From a robot that finds its own way out of a maze to a platform a coaching centre runs on every day.</p>
+      </div>
 
-  <h2>Coursework</h2>
-  <p><b>Completed (BUET CSE, Level 1-1 to 3-1):</b></p>
-  <ul>
-    <li><b>Programming and algorithms:</b> CSE 101 Structured Programming Language · CSE 107 Object Oriented Programming Language · CSE 105 Data Structures and Algorithms I · CSE 207 Data Structures and Algorithms II</li>
-    <li><b>Theory:</b> CSE 103 Discrete Mathematics · CSE 211 Theory of Computation · CSE 309 Compiler · CSE 301 Mathematics for Computing and Data Science</li>
-    <li><b>Systems and hardware:</b> CSE 205 Digital Logic Design · CSE 209 Computer Architecture · CSE 313 Operating System · CSE 315 Microprocessors, Microcontrollers, and Embedded Systems · CSE 219 Signals and Linear Systems</li>
-    <li><b>Software and data:</b> CSE 215 Database · CSE 213 Software Engineering · CSE 317 Artificial Intelligence · CSE 200 Technical Writing and Presentation</li>
-    <li><b>Mathematics:</b> MATH 141 Calculus I · MATH 143 Linear Algebra · MATH 241 Advanced Calculus · MATH 243 Probability and Statistics</li>
-  </ul>
-  <p><b>Currently studying (Level 3, Term 2):</b> CSE 329 Machine Learning · CSE 321 Computer Networks · CSE 311 Data Communication · CSE 325 Information System Design</p>
+      <div class="route" id="route">
+        <svg aria-hidden="true"><path class="track" id="track"/><path class="ink" id="ink"/></svg>
 
-  <footer>© 2026 Irham Dipra · <a href="https://github.com/Irham-Dipra">github.com/Irham-Dipra</a></footer>
+        <article class="stop">
+          <div class="node">01</div>
+          <div class="txt reveal">
+            <p class="eyebrow">Robotics · CSE 316</p>
+            <h3>Automated Maze-Solving Robot</h3>
+            <p>An autonomous two-wheel-drive robot that explores an unknown maze and finds its way out.</p>
+            <ul>
+              <li>ESP32 for sensing and decisions, ATmega32 for motor control</li>
+              <li>Framed, checksummed UART between the two controllers</li>
+              <li>Gyroscope heading control, wall-centering and precise turns</li>
+              <li>Right-hand rule, dead-end recovery and path reduction for a speed run</li>
+            </ul>
+            <div class="chips"><span>C</span><span>C++</span><span>ESP32</span><span>ATmega32</span></div>
+            <div class="acts"><a class="pill" href="https://github.com/Irham-Dipra/Automated-Maze-Solver_CSE-316">Code</a></div>
+          </div>
+          <div class="media reveal" style="--d:.12s">
+            <div class="frame">
+              <video class="autoplay" src="assets/full-maze-solving-demo-2x.mp4" poster="assets/maze-run-poster.jpg" muted loop playsinline controls preload="none"></video>
+              <span class="label">Full run · 2×</span>
+            </div>
+            <div class="photos">
+              <img src="assets/robot-side.jpg" alt="The robot from the side" loading="lazy">
+              <img src="assets/robot-top.jpg" alt="The robot from above" loading="lazy">
+            </div>
+          </div>
+        </article>
+
+        <article class="stop flip">
+          <div class="node">02</div>
+          <div class="txt reveal">
+            <p class="eyebrow">Full-stack · in real use</p>
+            <h3>EduFlow</h3>
+            <p>An institute management platform in real use by a coaching centre that teaches hundreds of students. The live demo runs the same code on made-up data, no sign-in needed.</p>
+            <ul>
+              <li>Students, batches, programme enrolment and ID cards</li>
+              <li>Fees, attendance and academic records</li>
+            </ul>
+            <div class="chips"><span>FastAPI</span><span>React</span><span>PostgreSQL</span><span>Supabase</span></div>
+            <div class="acts">
+              <a class="pill solid" href="https://eduflow-demo-gamma.vercel.app">Live demo</a>
+              <a class="pill" href="https://github.com/Irham-Dipra/EduFlow-Educational-Institute-Management-Platform">Code</a>
+            </div>
+          </div>
+          <div class="media reveal" style="--d:.12s">
+            <div class="deck" data-deck>
+              <img src="assets/eduflow-dashboard.webp" alt="EduFlow dashboard" data-cap="Dashboard: today's numbers at a glance" loading="lazy" draggable="false">
+              <img src="assets/eduflow-finance.webp" alt="EduFlow finance page" data-cap="Finance: fees collected and dues by programme" loading="lazy" draggable="false">
+              <img src="assets/eduflow-programs.webp" alt="EduFlow programmes page" data-cap="Programmes: batches, schedules and enrolment" loading="lazy" draggable="false">
+            </div>
+            <div class="deck-ui"><span>Drag aside</span><span class="dots"></span><span><button data-prev aria-label="Previous screen">←</button> <button data-next aria-label="Next screen">→</button></span></div>
+            <p class="deck-cap"></p>
+          </div>
+        </article>
+
+        <article class="stop">
+          <div class="node">03</div>
+          <div class="txt reveal">
+            <p class="eyebrow">Full-stack · databases</p>
+            <h3>LitLoom</h3>
+            <p>A platform for discovering, tracking and discussing books, built on a PostgreSQL catalogue of over 7,800 books. Open it and you're signed in as a demo reader.</p>
+            <ul>
+              <li>Personal libraries, reading progress, statistics, reviews</li>
+              <li>SQL and PL/pgSQL logic, query tuning, REST API</li>
+            </ul>
+            <div class="chips"><span>React</span><span>Node.js</span><span>Express</span><span>PostgreSQL</span></div>
+            <div class="acts">
+              <a class="pill solid" href="https://litloom-site.vercel.app">Live site</a>
+              <a class="pill" href="https://github.com/Irham-Dipra/LitLoom-A-Book-Management-Platform">Code</a>
+            </div>
+          </div>
+          <div class="media reveal" style="--d:.12s">
+            <div class="deck" data-deck>
+              <img src="assets/litloom-home.webp" alt="LitLoom home page" data-cap="Home: rows of books to discover" loading="lazy" draggable="false">
+              <img src="assets/litloom-book.webp" alt="LitLoom book page" data-cap="A book: details, your shelf and ratings" loading="lazy" draggable="false">
+              <img src="assets/litloom-stats.webp" alt="LitLoom reading statistics" data-cap="Reading statistics for the year" loading="lazy" draggable="false">
+              <img src="assets/litloom-mybooks.webp" alt="LitLoom personal library" data-cap="My Books: shelves, ratings and reviews" loading="lazy" draggable="false">
+            </div>
+            <div class="deck-ui"><span>Drag aside</span><span class="dots"></span><span><button data-prev aria-label="Previous screen">←</button> <button data-next aria-label="Next screen">→</button></span></div>
+            <p class="deck-cap"></p>
+          </div>
+        </article>
+
+        <article class="stop flip">
+          <div class="node">04</div>
+          <div class="txt reveal">
+            <p class="eyebrow">Local-first · TypeScript</p>
+            <h3>StudySpace</h3>
+            <p>A workspace for studying PDFs, lecture slides and other documents that works fully offline, with no account and no uploads.</p>
+            <ul>
+              <li>Page-anchored Markdown notes with LaTeX, highlights, bookmarks</li>
+              <li>OCR, in-place page editing and full undo history</li>
+              <li>Reachable from other devices over the local network</li>
+            </ul>
+            <div class="chips"><span>TypeScript</span><span>Local-first</span><span>OCR</span></div>
+            <div class="acts"><a class="pill" href="https://github.com/Irham-Dipra/studyspace">Code</a></div>
+          </div>
+          <div class="media reveal" style="--d:.12s">
+            <div class="frame sheet" aria-hidden="true">
+              <div class="page"><b></b><i></i><i class="m"></i><i class="hl"></i><i class="s"></i><i></i><i class="m"></i><b></b><i></i><i class="hl m"></i><i class="s"></i></div>
+              <div class="notes">
+                <div class="note"><span class="tex">∑ f(x) / n</span><small>Note · page 4</small></div>
+                <div class="note">Exam: derive this from the definition.<small>Highlight · page 4</small></div>
+                <div class="note">OCR text ready<small>Offline · saved</small></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Education -->
+  <section class="sec" id="education" data-gx="20%" data-gy="60%">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="num" data-n="03">03</span>
+        <p class="eyebrow">Education</p>
+        <h2>Bangladesh University of <em>Engineering &amp; Technology.</em></h2>
+      </div>
+      <div class="edu">
+        <div class="school reveal">
+          <h3>B.Sc. in Computer Science and Engineering</h3>
+          <p>BUET, Dhaka. Completed Level 1-1 to 3-1.</p>
+          <span class="now"><i></i>Now in Level 3, Term 2</span>
+        </div>
+        <div class="table reveal" style="--d:.1s">
+          <div class="r cur" data-focus><b>Now studying</b><span>CSE 329 Machine Learning · CSE 321 Computer Networks · CSE 311 Data Communication · CSE 325 Information System Design</span><small>4 courses</small></div>
+          <div class="r" data-focus><b>Programming &amp; algorithms</b><span>CSE 101 Structured Programming Language · CSE 107 Object Oriented Programming Language · CSE 105 Data Structures and Algorithms I · CSE 207 Data Structures and Algorithms II</span><small>4 courses</small></div>
+          <div class="r" data-focus><b>Theory</b><span>CSE 103 Discrete Mathematics · CSE 211 Theory of Computation · CSE 309 Compiler · CSE 301 Mathematics for Computing and Data Science</span><small>4 courses</small></div>
+          <div class="r" data-focus><b>Systems &amp; hardware</b><span>CSE 205 Digital Logic Design · CSE 209 Computer Architecture · CSE 313 Operating System · CSE 315 Microprocessors, Microcontrollers, and Embedded Systems · CSE 219 Signals and Linear Systems</span><small>5 courses</small></div>
+          <div class="r" data-focus><b>Software &amp; data</b><span>CSE 215 Database · CSE 213 Software Engineering · CSE 317 Artificial Intelligence · CSE 200 Technical Writing and Presentation</span><small>4 courses</small></div>
+          <div class="r" data-focus><b>Mathematics</b><span>MATH 141 Calculus I · MATH 143 Linear Algebra · MATH 241 Advanced Calculus · MATH 243 Probability and Statistics</span><small>4 courses</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Skills -->
+  <section class="sec" id="skills" data-gx="80%" data-gy="70%">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="num" data-n="04">04</span>
+        <p class="eyebrow">Skills</p>
+        <h2>The tools I <em>reach for.</em></h2>
+      </div>
+      <div class="table skills reveal">
+        <div class="r" data-focus><b>Languages</b><span><i>C</i><i>C++</i><i>Python</i><i>Java</i><i>TypeScript</i><i>JavaScript</i><i>SQL</i></span></div>
+        <div class="r" data-focus><b>Systems &amp; embedded</b><span><i>Linux</i><i>Shell</i><i>AVR</i><i>ATmega32</i><i>ESP32</i><i>UART</i><i>I2C</i></span></div>
+        <div class="r" data-focus><b>Web &amp; databases</b><span><i>React</i><i>Node.js</i><i>Express</i><i>FastAPI</i><i>PostgreSQL</i><i>Supabase</i><i>REST APIs</i></span></div>
+        <div class="r" data-focus><b>Machine learning</b><span><i>PyTorch</i><i>scikit-learn</i><i>XGBoost</i><i>NumPy</i><i>pandas</i><i>matplotlib</i></span></div>
+        <div class="r" data-focus><b>Tools</b><span><i>Git</i><i>Docker</i><i>Make</i><i>CMake</i></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Contact -->
+  <section class="sec contact" id="contact" data-gx="50%" data-gy="100%">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="num" data-n="05">05</span>
+        <p class="eyebrow">Contact</p>
+        <h2>Let's talk about robots, systems or <em>a good algorithm.</em></h2>
+        <div class="row">
+          <a class="pill solid" href="mailto:diprairham3223@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>diprairham3223@gmail.com</a>
+          <a class="pill" href="https://github.com/Irham-Dipra"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>github.com/Irham-Dipra</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Irham Dipra</span>
+    <span>Hand-built with plain HTML, CSS and JavaScript · <a href="https://github.com/Irham-Dipra/irham-dipra.github.io">source</a></span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = t => 1 - Math.pow(1 - t, 3);
+
+  /* Menu (phones) */
+  const bar = $('#bar'), menu = $('#menu');
+  menu.addEventListener('click', () => { const o = bar.classList.toggle('open-menu'); menu.setAttribute('aria-expanded', o); });
+  $$('#links a').forEach(a => a.addEventListener('click', () => bar.classList.remove('open-menu')));
+
+  /* Entrances */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
+    { rootMargin: '0px 0px -12% 0px' });
+  $$('.reveal').forEach(el => reduce ? el.classList.add('in') : io.observe(el));
+
+  /* Videos in project cards play only while visible */
+  const vio = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target; if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+  }), { threshold: .35 });
+  $$('video.autoplay').forEach(v => vio.observe(v));
+
+  /* Decks */
+  $$('[data-deck]').forEach(deck => {
+    const imgs = $$('img', deck), media = deck.parentElement;
+    const dots = $('.dots', media), cap = $('.deck-cap', media);
+    imgs.forEach(() => dots.appendChild(document.createElement('i')));
+    let i = 0;
+    const draw = () => {
+      imgs.forEach((img, k) => { const d = (k - i + imgs.length) % imgs.length; img.style.setProperty('--k', d); img.style.transform = ''; });
+      $$('i', dots).forEach((d, k) => d.classList.toggle('on', k === i));
+      cap.textContent = imgs[i].dataset.cap || '';
+    };
+    const go = n => { i = (i + n + imgs.length) % imgs.length; draw(); };
+    $('[data-next]', media).addEventListener('click', () => go(1));
+    $('[data-prev]', media).addEventListener('click', () => go(-1));
+    let sx = null, top = null;
+    deck.addEventListener('pointerdown', e => { top = imgs[i]; sx = e.clientX; top.classList.add('drag'); deck.setPointerCapture(e.pointerId); });
+    deck.addEventListener('pointermove', e => { if (sx === null) return; const dx = e.clientX - sx;
+      top.style.transform = `translateX(${dx}px) rotate(${dx / 30}deg)`; });
+    const end = e => { if (sx === null) return; const dx = e.clientX - sx; top.classList.remove('drag'); sx = null;
+      if (Math.abs(dx) > 70) go(dx < 0 ? 1 : -1); else draw(); };
+    deck.addEventListener('pointerup', end); deck.addEventListener('pointercancel', end);
+    draw();
+  });
+
+  /* Project route: build an S-curve through the nodes */
+  const route = $('#route'), track = $('#track'), ink = $('#ink');
+  const stops = $$('.stop', route);
+  let inkLen = 0, nodeAt = [];
+  const buildRoute = () => {
+    const rb = route.getBoundingClientRect();
+    const pts = stops.map(s => { const n = $('.node', s).getBoundingClientRect(); return [n.left + n.width / 2 - rb.left, n.top + n.height / 2 - rb.top]; });
+    const narrow = innerWidth <= 900;
+    let d = `M ${pts[0][0]} ${pts[0][1]}`;
+    for (let k = 1; k < pts.length; k++) {
+      const [x0, y0] = pts[k - 1], [x1, y1] = pts[k], h = y1 - y0, sway = narrow ? 0 : (k % 2 ? 30 : -30);
+      d += ` C ${x0 + sway} ${y0 + h * .4}, ${x1 + sway} ${y1 - h * .4}, ${x1} ${y1}`;
+    }
+    track.setAttribute('d', d); ink.setAttribute('d', d);
+    inkLen = ink.getTotalLength();
+    ink.style.strokeDasharray = inkLen;
+    nodeAt = pts.map(p => p[1]);
+  };
+
+  /* Scroll-driven frame */
+  const stage = $('#stage'), open = $('#top'), progress = $('#progress');
+  const secs = $$('main .sec'), links = $$('#links a'), spy = $('#spy'), glow = $('.glow');
+  const nums = $$('.num'), focus = $$('[data-focus]');
+  let ticking = false;
+  const frame = () => {
+    ticking = false;
+    const vh = innerHeight, vw = innerWidth, y = scrollY;
+    progress.style.setProperty('--p', clamp(y / (document.body.scrollHeight - vh)));
+
+    /* Opening window */
+    const span = open.offsetHeight - vh;
+    const p = reduce ? 1 : clamp(y / span);
+    const t = ease(clamp(p / .78));
+    const phone = vw <= 760;
+    const start = phone ? { t: vh * .56, r: 18, b: vh * .07, l: 18, rad: 24 } : { t: vh * .17, r: vw * .055, b: vh * .17, l: vw * .5, rad: 28 };
+    stage.style.setProperty('--t', lerp(start.t, 0, t) + 'px');
+    stage.style.setProperty('--r', lerp(start.r, 0, t) + 'px');
+    stage.style.setProperty('--b', lerp(start.b, 0, t) + 'px');
+    stage.style.setProperty('--l', lerp(start.l, 0, t) + 'px');
+    stage.style.setProperty('--rad', lerp(start.rad, 0, t) + 'px');
+    stage.style.setProperty('--vs', lerp(1.14, 1, t));
+    stage.style.setProperty('--fade', clamp(1 - p * 2.6));
+    stage.style.setProperty('--lift', (p * 120) + 'px');
+    stage.style.setProperty('--cap', clamp((p - .55) / .25));
+
+    /* Outlined numbers fill as their section scrolls in */
+    nums.forEach(n => { const r = n.getBoundingClientRect(); n.style.setProperty('--fill', reduce ? 1 : clamp((vh * .92 - r.top) / (vh * .5))); });
+
+    /* Reading focus */
+    if (!reduce) focus.forEach(el => { const r = el.getBoundingClientRect(); const c = r.top + r.height / 2;
+      el.style.setProperty('--o', (.32 + .68 * (1 - clamp(Math.abs(c - vh * .52) / (vh * .48)))).toFixed(3)); });
+
+    /* Route drawing */
+    if (inkLen) {
+      const rb = route.getBoundingClientRect();
+      const head = vh * .62 - rb.top;
+      const frac = clamp(head / rb.height);
+      ink.style.strokeDashoffset = inkLen * (1 - (reduce ? 1 : clamp(head / (nodeAt[nodeAt.length - 1] || 1))));
+      stops.forEach((s, k) => s.classList.toggle('on', reduce || head >= nodeAt[k] - 4));
+    }
+
+    /* Active section: link, sliding dot, glow position */
+    let cur = null;
+    secs.forEach(s => { if (s.getBoundingClientRect().top <= vh * .42) cur = s; });
+    links.forEach(a => a.classList.toggle('on', cur && a.dataset.sec === cur.id));
+    const on = links.find(a => a.classList.contains('on'));
+    if (on) { spy.style.setProperty('--sx', (on.offsetLeft + on.offsetWidth / 2 - 3) + 'px'); spy.style.setProperty('--so', 1); }
+    else spy.style.setProperty('--so', 0);
+    if (cur) { glow.style.setProperty('--gx', cur.dataset.gx); glow.style.setProperty('--gy', cur.dataset.gy); }
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', () => { buildRoute(); onScroll(); });
+  addEventListener('load', () => { buildRoute(); frame(); });
+  buildRoute(); frame();
+  new ResizeObserver(() => { buildRoute(); onScroll(); }).observe(route);
+})();
+</script>
 </body>
 </html>
